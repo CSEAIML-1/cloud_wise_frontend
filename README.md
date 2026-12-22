@@ -1,4 +1,17 @@
-# React + TypeScript + Vite
+# CloudWise
+
+## Render deployment
+
+The included `render.yaml` defines a CloudWise API and static web deployment.
+
+1. In Render, create a **Blueprint** from this GitHub repository.
+2. Set `DATABASE_URL`, `DIRECT_URL`, and `FRONTEND_URL` on `cloudwise-api`.
+3. Deploy the API, then set `VITE_API_URL` on `cloudwise-web` to the API public URL.
+4. Deploy the web service, set `FRONTEND_URL` to its public URL, then redeploy the API.
+
+Secrets are deliberately not committed to Git.
+
+## Frontend notes
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
