@@ -17,4 +17,4 @@
 
 ## API
 
-`POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`, `POST /api/advisor/recommend`, `POST /api/cost/calculate`, `GET /api/cost/compare`, `POST /api/simulation/run`, `GET /api/dashboard/overview`, and `GET /api/history` require a bearer token except registration/login/health.
+`POST /api/advisor/recommend`, `POST /api/cost/calculate`, and `POST /api/simulation/run` can be used without signing in; results are saved to account history only when a valid bearer token is provided. Profile, comparison, dashboard, and history endpoints require authentication. Registration, login, and health checks are public.

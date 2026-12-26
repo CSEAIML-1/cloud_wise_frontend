@@ -1,3 +1,4 @@
 import {Request,Response,NextFunction} from 'express'; import jwt from 'jsonwebtoken'; import {env} from './config.js';
 export type AuthRequest=Request&{userId?:string}; export const auth=(req:AuthRequest,res:Response,next:NextFunction)=>{const token=req.headers.authorization?.replace('Bearer ','');if(!token||!env.jwt)return res.status(401).json({success:false,message:'Authentication required'});try{req.userId=(jwt.verify(token,env.jwt) as {id:string}).id;next()}catch{return res.status(401).json({success:false,message:'Invalid or expired token'})}};
+export const optionalAuth=(req:AuthRequest,res:Response,next:NextFunction)=>{const token=req.headers.authorization?.replace('Bearer ','');if(token&&env.jwt)try{req.userId=(jwt.verify(token,env.jwt) as {id:string}).id}catch{}next()};
 export const error=(err:Error,req:Request,res:Response,next:NextFunction)=>{console.error(err.message);res.status(500).json({success:false,message:'Internal server error'})};
