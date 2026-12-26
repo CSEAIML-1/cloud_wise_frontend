@@ -60,6 +60,7 @@ import { costService } from './services/costService';
 import { simulationService } from './services/simulationService';
 import { historyService } from './services/historyService';
 import { dashboardService } from './services/dashboardService';
+import cloudWiseLogo from './assets/afba3b8e-0280-4c30-a4f0-5018abf8429c.png';
 import './App.css';
 import './mobile.css';
 
@@ -107,7 +108,7 @@ function Reveal({ children, className = '', delay = 0 }: { children: ReactNode; 
 function Brand({ compact = false }: { compact?: boolean }) {
   return (
     <Link className={`brand ${compact ? 'brand-compact' : ''}`} to="/" aria-label="CloudWise home">
-      <span className="brand-mark"><Cloud size={21} strokeWidth={2.2} /></span>
+      <span className="brand-mark"><img src={cloudWiseLogo} alt="" /></span>
       <span className="brand-name">CloudWise</span>
     </Link>
   );

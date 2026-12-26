@@ -110,7 +110,7 @@
   .header-actions .live-clock svg { width: 13px; }
   .header-actions .button-small { min-height: 34px; padding: 0 6px; font-size: 10px; }
   .header-actions .button-small svg { width: 13px; }
-  .brand-mark { width: 34px; height: 34px; }
+  .brand-mark { width: 43px; height: 34px; }
   .brand-name { font-size: 16px; }
   .hero-inner { width: calc(100% - 34px); padding-top: 62px; }
   .hero-copy h1 { font-size: clamp(42px,12vw,58px); }
